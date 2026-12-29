@@ -25,6 +25,8 @@ class Configs(BaseSettings):
     # API PATH
     API_PATH:str="/dream/api"
     DB_URL:str=""
+
+    @classmethod
     @field_validator("DB_URL",mode="before")
     def make_url(cls,v:str,value:ValidationInfo)->str:
         data=value.data
