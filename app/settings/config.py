@@ -30,7 +30,6 @@ class Configs(BaseSettings):
     @field_validator("DB_URL",mode="before")
     def make_url(cls,v:str,value:ValidationInfo)->str:
         data=value.data
-
         url=PostgresDsn.build(
             scheme='postgresql+asyncpg',
             host=data.get("DB_HOST"),
@@ -39,6 +38,7 @@ class Configs(BaseSettings):
             port=int(data.get("DB_PORT")),
             path=data.get("DB_PATH"),
         ).encoded_string()
+        print(url)
         return url
 
     model_config=SettingsConfigDict(

@@ -1,4 +1,4 @@
-from sqlalchemy.ext.asyncio import AsyncSession,create_async_engine,async_sessionmaker
+from sqlalchemy.ext.asyncio import create_async_engine,async_sessionmaker
 from app.settings.config import settings
 from app.models.base import Base
 
@@ -14,12 +14,19 @@ session=async_sessionmaker(
 )
 
 async def create_connection():
+    # manual way
     async with engine.connect() as e:
         try:
             await e.run_sync(Base.metadata.create_all)
             await e.commit()
         except Exception as e:
             await e.roalback()
+    # begin func way
+    """
+    async with engine.begin() as e:
+        await e.run_sync(Base.metadata.create_all)
+    """
+            
 
 
 async def get_session():        
