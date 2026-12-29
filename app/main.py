@@ -1,14 +1,21 @@
 from fastapi import FastAPI
 from app.settings.config import settings
 from contextlib import asynccontextmanager
-from app.database.db import get_session
+from app.database.db import create_connection
 
 
 @asynccontextmanager
 async def lifespan(_app:FastAPI):
-    get_session()
+    # INFO: creating database
+    await create_connection()
+
+    # onstratup
+
     yield
-    print("good by")
+
+    # onshutdown
+
+
 app=FastAPI(
     title=settings.NAME,
     version=settings.VERSION,
