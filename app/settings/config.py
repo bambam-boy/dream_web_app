@@ -26,9 +26,9 @@ class Configs(BaseSettings):
     API_PATH:str="/dream/api"
     DB_URL:str=""
 
-    @classmethod
     @field_validator("DB_URL",mode="before")
-    def make_url(cls,v:str,value:ValidationInfo)->str:
+    @classmethod
+    def attach_url(cls,value:ValidationInfo)->str:
         data=value.data
         url=PostgresDsn.build(
             scheme='postgresql+asyncpg',
@@ -36,9 +36,8 @@ class Configs(BaseSettings):
             username=data.get("DB_NAME"),
             password=data.get("DB_PASSWORD"),
             port=int(data.get("DB_PORT")),
-            path=data.get("DB_PATH"),
+            path=data.get("DB_PATH")
         ).encoded_string()
-        print(url)
         return url
 
     model_config=SettingsConfigDict(
